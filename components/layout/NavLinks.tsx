@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { cn } from "@/lib/utils";
+import { AppButton } from "@/components/ui/app-button";
 
 const navItems = [
   { label: "Espíritos", href: "/espiritos" },
@@ -12,28 +12,24 @@ const navItems = [
 
 interface NavLinksProps {
   onNavigate?: () => void;
+  align?: "start" | "center";
 }
 
-export function NavLinks({ onNavigate }: NavLinksProps) {
+export function NavLinks({ onNavigate, align = "start" }: NavLinksProps) {
   const pathname = usePathname();
 
   return (
     <nav className="flex flex-col gap-1">
-      {navItems.map((item) => {
-        const isActive = pathname.startsWith(item.href);
+      {navItems.map(({ label, href }) => {
+        const isActive = pathname.startsWith(href);
         return (
-          <Link
-            key={item.href}
-            href={item.href}
-            onClick={onNavigate}
-            className={cn(
-              "px-3 py-2 rounded-md text-sm font-medium transition-colors",
-              isActive
-                ? "bg-primary text-primary-foreground"
-                : "text-muted-foreground hover:text-foreground hover:bg-muted"
-            )}
-          >
-            {item.label}
+          <Link key={href} href={href} onClick={onNavigate} className="w-full">
+            <AppButton
+              variant={isActive ? "default" : "outline"}
+              className={`w-full ${align === "center" ? "justify-center" : "justify-start"}`}
+            >
+              {label}
+            </AppButton>
           </Link>
         );
       })}
