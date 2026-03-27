@@ -20,8 +20,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="pt-BR">
-      <body className={`${geistSans.variable} antialiased`}>
+    <html lang="pt-BR" className="dark">
+      <body className={`${geistSans.variable} ${geistSans.className} antialiased`}>
         <Sidebar />
         <MobileHeader />
         <main className="md:ml-60 pt-14 md:pt-0 min-h-screen">
