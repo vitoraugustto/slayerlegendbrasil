@@ -1,0 +1,72 @@
+/*
+ * THEME TOKENS
+ * ============
+ * Single source of truth for all design tokens.
+ * To change the theme, edit only this file.
+ *
+ * Brown scale (4 tones, dark → light):
+ *   brown-1  sidebar background
+ *   brown-2  page background
+ *   brown-3  cards / containers
+ *   brown-4  button active, hover, inputs
+ *
+ * Accent colors:
+ *   primary  red — main actions, active states, ring
+ *   gold     golden yellow — highlights, rewards
+ *   teal     teal green — secondary highlights
+ */
+
+:root,
+.dark {
+  /* ── Brown scale ── */
+  --brown-1: #1c130a;
+  --brown-2: #26190e;
+  --brown-3: #32210f;
+  --brown-4: #3e2b16;
+
+  /* ── Accent colors ── */
+  --color-primary-raw: #c0272d;
+  --color-gold-raw: #e8a020;
+  --color-teal-raw: #1aafa0;
+
+  /* ── Text ── */
+  --color-foreground-raw: #e8ddd0;
+  --color-muted-foreground-raw: #8c7b6a;
+
+  /* ── Radius ── */
+  --radius: 0.5rem;
+
+  /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   * Shadcn / Tailwind token mapping
+   * Do not edit below unless you know what you're doing
+   * ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+  --background: var(--brown-2);
+  --foreground: var(--color-foreground-raw);
+  --card: var(--brown-3);
+  --card-foreground: var(--color-foreground-raw);
+  --popover: var(--brown-3);
+  --popover-foreground: var(--color-foreground-raw);
+  --primary: var(--color-primary-raw);
+  --primary-foreground: #ffffff;
+  --secondary: var(--brown-4);
+  --secondary-foreground: var(--color-foreground-raw);
+  --muted: var(--brown-3);
+  --muted-foreground: var(--color-muted-foreground-raw);
+  --accent: var(--brown-4);
+  --accent-foreground: var(--color-foreground-raw);
+  --destructive: var(--color-primary-raw);
+  --border: var(--brown-4);
+  --input: var(--brown-4);
+  --ring: var(--color-primary-raw);
+  --gold: var(--color-gold-raw);
+  --teal: var(--color-teal-raw);
+
+  --sidebar: var(--brown-1);
+  --sidebar-foreground: var(--color-foreground-raw);
+  --sidebar-primary: var(--color-primary-raw);
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: var(--brown-3);
+  --sidebar-accent-foreground: var(--color-foreground-raw);
+  --sidebar-border: transparent;
+  --sidebar-ring: var(--color-primary-raw);
+}
